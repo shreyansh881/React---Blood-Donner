@@ -1,0 +1,202 @@
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  color: #e2e8f0;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* Header */
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #f87171, #fb7185, #f43f5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 400;
+  color: #cbd5f5;
+}
+
+/* Controls */
+.controls {
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+select,
+input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  backdrop-filter: blur(10px);
+  outline: none;
+  transition: 0.3s;
+}
+
+select:focus,
+input:focus {
+  border-color: #f43f5e;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.6);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Card (Glassmorphism) */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  padding: 20px;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: 0.35s;
+}
+
+/* Glow effect */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(244, 63, 94, 0.3), transparent);
+  opacity: 0;
+  transition: 0.5s;
+  pointer-events: none; 
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 40px rgba(244, 63, 94, 0.25);
+}
+
+/* Name */
+.card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+/* Blood badge */
+.blood {
+  display: inline-block;
+  background: linear-gradient(135deg, #ef4444, #f43f5e);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+/* Text */
+.card p {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+/* Availability Badge */
+.available,
+.unavailable {
+  margin-top: 6px;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.available {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.unavailable {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+/* Button */
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 500;
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(244, 63, 94, 0.5);
+}
+
+button:disabled {
+  background: #475569;
+  cursor: not-allowed;
+}
+
+/* Empty / Loading */
+.center {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 1.2rem;
+}
+
+/* Error */
+.error {
+  color: #f87171;
+}
+
+/* Smooth fade */
+.card {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
